@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recanto do Vale · Wi-Fi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{
+  --olive:#2b3224; --olive-deep:#1c2118; --beige:#e6dcc8; --warm:#faf6ee; --gold:#c4a35f;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--olive-deep);color:var(--warm);font-family:var(--sans);font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.stage{position:relative;min-height:100%;min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.photo{position:fixed;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease,transform 12s ease;transform:scale(1.04)}
+.photo.on{opacity:1;transform:scale(1)}
+#p1{background-image:url(por-do-sol.jpg);background-position:60% center}
+#p2{background-image:url(piscina.jpg);background-position:center 35%}
+.shade{position:fixed;inset:0;background:linear-gradient(180deg,rgba(28,33,24,.55) 0%,rgba(28,33,24,.05) 30%,rgba(28,33,24,.55) 58%,rgba(28,33,24,.94) 100%)}
+header{position:relative;z-index:2;padding:28px 24px 0;text-align:center}
+.brand{font-family:var(--serif);font-weight:500;font-size:15px;letter-spacing:.42em;padding-left:.42em}
+.brand::after{content:"";display:block;width:34px;height:1px;background:var(--gold);margin:12px auto 0}
+main{position:relative;z-index:2;flex:1;display:grid;align-items:end;padding:24px 24px 44px}
+.step{grid-area:1/1;max-width:440px;margin:0 auto;width:100%;text-align:center;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease,visibility 0s .8s}
+.step.on{opacity:1;visibility:visible;transform:none;transition:opacity .9s ease .35s,transform .9s ease .35s,visibility 0s}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.08}
+h1{font-size:clamp(46px,13vw,68px);letter-spacing:.06em;margin-bottom:14px}
+h2{font-size:clamp(38px,10.5vw,52px);margin-bottom:14px}
+.tag{font-family:var(--serif);font-style:italic;font-size:clamp(22px,6vw,27px);color:var(--beige);margin-bottom:20px}
+p.t{font-size:15.5px;line-height:1.65;color:rgba(250,246,238,.82);max-width:34ch;margin:0 auto 30px}
+.btn{display:inline-block;font:400 12.5px/1 var(--sans);letter-spacing:.26em;padding:19px 34px 19px calc(34px + .26em);color:var(--warm);background:rgba(28,33,24,.35);border:1px solid var(--gold);border-radius:2px;cursor:pointer;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .35s,color .35s}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:var(--olive-deep)}
+.btn:focus-visible,.link:focus-visible{outline:2px solid var(--beige);outline-offset:4px}
+.btn.solid{background:var(--gold);color:var(--olive-deep)}
+.btn.solid:hover{background:var(--beige)}
+.link{display:inline-block;margin-top:22px;font:300 13.5px var(--sans);color:var(--beige);background:none;border:0;border-bottom:1px solid rgba(196,163,95,.6);padding:0 0 3px;cursor:pointer;text-decoration:none}
+.fallback{opacity:0;visibility:hidden;transition:opacity .8s}
+.fallback.show{opacity:1;visibility:visible}
+.card{background:rgba(28,33,24,.62);border:1px solid rgba(196,163,95,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:26px 22px 28px;margin:0 auto 26px;text-align:left}
+.row+.row{margin-top:20px;padding-top:20px;border-top:1px solid rgba(196,163,95,.3)}
+.k{font-size:12.5px;color:var(--gold);margin-bottom:6px;letter-spacing:.08em}
+.v{font-family:var(--serif);font-size:30px;letter-spacing:.06em;word-break:break-all}
+.hint{min-height:22px;margin-top:16px;font-size:14px;color:var(--beige);opacity:0;transition:opacity .5s}
+.hint.show{opacity:1}
+.note{margin-top:30px;font-size:12px;color:rgba(250,246,238,.55)}
+@media (min-width:760px){main{align-items:center;padding-bottom:80px}header{padding-top:44px}.shade{background:linear-gradient(180deg,rgba(28,33,24,.6),rgba(28,33,24,.7))}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="photo on" id="p1" role="img" aria-label="Pôr do sol sobre a piscina e o vale"></div>
+  <div class="photo" id="p2" role="img" aria-label="Piscina com vista para a represa"></div>
+  <div class="shade"></div>
+  <header><div class="brand">RECANTO DO VALE</div></header>
+  <main>
+    <section class="step on" id="s-welcome" aria-live="polite">
+      <h1>RECANTO DO VALE</h1>
+      <p class="tag">Sua experiência começa aqui.</p>
+      <p class="t">Para acessar nosso Wi-Fi, conheça nosso Instagram.</p>
+      <a class="btn" id="ig" href="https://www.instagram.com/recanto.do.vale/" target="_blank" rel="noopener">SEGUIR NO INSTAGRAM</a>
+      <div class="fallback" id="fb"><button class="link" id="continue" type="button">Já visitei o Instagram. Continuar</button></div>
+    </section>
+
+    <section class="step" id="s-thanks">
+      <h2>Que bom ter você aqui!</h2>
+      <p class="t">Agora você já pode liberar o acesso ao Wi-Fi.</p>
+      <button class="btn" id="unlock" type="button">LIBERAR SENHA DO WI-FI</button>
+      <div><a class="link" href="https://www.instagram.com/recanto.do.vale/" target="_blank" rel="noopener">Abrir o Instagram novamente</a></div>
+    </section>
+
+    <section class="step" id="s-wifi">
+      <h2>Seu Wi-Fi está liberado</h2>
+      <div class="card">
+        <div class="row"><div class="k">Rede</div><div class="v">RECANTO DO VALE</div></div>
+        <div class="row"><div class="k">Senha</div><div class="v" id="pw">Biel@2009</div></div>
+      </div>
+      <button class="btn solid" id="copy" type="button">COPIAR SENHA</button>
+      <div class="hint" id="hint" role="status" aria-live="polite"></div>
+      <div><a class="link" href="https://www.instagram.com/recanto.do.vale/" target="_blank" rel="noopener">Abrir o Instagram novamente</a></div>
+      <p class="note">Aproveite a estadia.</p>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+  var KEY='rdv-wifi-step', clicked=false, step='welcome', timer;
+  var $=function(i){return document.getElementById(i)};
+  function save(v){try{sessionStorage.setItem(KEY,v)}catch(e){}}
+  function load(){try{return sessionStorage.getItem(KEY)}catch(e){return null}}
+  function show(name){
+    step=name; save(name);
+    ['welcome','thanks','wifi'].forEach(function(n){$('s-'+n).classList.toggle('on',n===name)});
+    $('p1').classList.toggle('on',name==='welcome');
+    $('p2').classList.toggle('on',name!=='welcome');
+  }
+  $('ig').addEventListener('click',function(){
+    clicked=true; save('waiting');
+    clearTimeout(timer);
+    timer=setTimeout(function(){$('fb').classList.add('show')},6000);
+  });
+  function onReturn(){
+    if(document.visibilityState==='visible' && clicked && step==='welcome'){clearTimeout(timer);show('thanks')}
+  }
+  document.addEventListener('visibilitychange',onReturn);
+  window.addEventListener('pageshow',onReturn);
+  $('continue').addEventListener('click',function(){if(clicked)show('thanks')});
+  $('unlock').addEventListener('click',function(){show('wifi')});
+  $('copy').addEventListener('click',function(){
+    var t=$('pw').textContent, h=$('hint');
+    function ok(){h.textContent='Senha copiada.';h.classList.add('show');setTimeout(function(){h.classList.remove('show')},3500)}
+    function fail(){h.textContent='Não foi possível copiar. Selecione a senha acima.';h.classList.add('show')}
+    function legacy(){try{var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var r=document.execCommand('copy');document.body.removeChild(a);r?ok():fail()}catch(e){fail()}}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,legacy)}else legacy();
+  });
+  // restore progress (never skip the Instagram step on a fresh visit)
+  var s=load();
+  if(s==='thanks'||s==='wifi'){clicked=true;show(s)}
+  else if(s==='waiting'){clicked=true}
+})();
+</script>
+</body>
+</html>
